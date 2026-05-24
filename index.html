@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Общество: игровое табло</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <rect width="96" height="96" rx="18" fill="#20324a" />
+            <path d="M18 22h60v40H18z" fill="#1f7a78" />
+            <path d="M18 22h60v8H18z" fill="#2d918e" />
+            <path d="M26 70h44" stroke="#d99d2b" stroke-width="6" stroke-linecap="round" />
+            <path d="M34 39h28M34 50h18" stroke="#f6f8fb" stroke-width="5" stroke-linecap="round" />
+            <circle cx="70" cy="49" r="8" fill="#d99d2b" />
+            <path d="M24 22V18h48v4" stroke="#f6f8fb" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <div class="brand-title">
+            <h1>Общество</h1>
+          </div>
+        </div>
+        <div class="turn-panel" aria-live="polite">
+          <span>Ход</span>
+          <strong id="currentTeamName">Команда 1</strong>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="scoreboard" aria-label="Счёт команд">
+          <div class="section-head">
+            <h2>Команды</h2>
+            <div class="team-count" role="group" aria-label="Количество команд">
+              <button class="segmented active" type="button" data-team-count="2">2</button>
+              <button class="segmented" type="button" data-team-count="3">3</button>
+            </div>
+          </div>
+          <div id="teams" class="teams"></div>
+          <div class="score-actions">
+            <button id="undoBtn" class="icon-button" type="button" title="Отменить последнее действие" aria-label="Отменить последнее действие">
+              <span aria-hidden="true">↶</span>
+            </button>
+            <button id="resetBtn" class="text-button danger" type="button">Новая игра</button>
+          </div>
+        </section>
+
+        <section class="board-wrap" aria-label="Игровое табло">
+          <div id="board" class="board"></div>
+        </section>
+
+        <aside class="final-panel" aria-label="Финальный раунд">
+          <div class="section-head">
+            <h2>Финал</h2>
+            <label class="switch">
+              <input id="finalToggle" type="checkbox" />
+              <span></span>
+            </label>
+          </div>
+          <div id="finalContent" class="final-content" hidden>
+            <p class="final-topic">Общество в одном предложении</p>
+            <p class="final-question">
+              В учебнике сказано: “Общество - это все мы - люди”. Продолжи эту мысль: почему каждый человек важен для общества?
+            </p>
+            <button id="showFinalCriteria" class="text-button" type="button">Показать критерии</button>
+            <div id="finalCriteria" class="criteria" hidden>
+              <p>Каждый человек - часть семьи, народа, государства.</p>
+              <p>Люди вместе заботятся друг о друге, создают культуру, трудятся.</p>
+              <p>Без людей не было бы общества.</p>
+            </div>
+            <div id="finalBets" class="final-bets"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="questionModal" class="modal" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <article class="question-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <header class="question-head">
+          <div>
+            <p id="modalMeta" class="eyebrow"></p>
+            <h2 id="modalTitle"></h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal title="Закрыть вопрос" aria-label="Закрыть вопрос">
+            <span aria-hidden="true">×</span>
+          </button>
+        </header>
+
+        <div class="respondent">
+          <span>Отвечает</span>
+          <strong id="respondentName"></strong>
+        </div>
+
+        <p id="questionText" class="question-text"></p>
+
+        <button id="answerToggle" class="answer-toggle" type="button">Показать ответ</button>
+        <div id="answerBox" class="answer-box" hidden>
+          <span>Ответ</span>
+          <p id="answerText"></p>
+        </div>
+
+        <div id="missList" class="miss-list"></div>
+
+        <footer class="modal-actions">
+          <button id="wrongBtn" class="text-button" type="button">Неверно</button>
+          <button id="noScoreBtn" class="text-button muted" type="button">Закрыть без очков</button>
+          <button id="correctBtn" class="primary-button" type="button">Верно</button>
+        </footer>
+      </article>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
